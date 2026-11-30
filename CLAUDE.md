@@ -19,6 +19,10 @@ Read `docs/agents/pnpm.md` before any package command. This repo uses pnpm 12 on
 
 Josh writes all prose. Agents edit prose only when Josh explicitly asks (editing, outlining, spell-checking, layout, effects). Agents may offer help when something looks off, and never edit without his sign-off. Quotes of Josh in any doc are his words: never reword them. Lorem-ipsum pieces are not prose and are free to edit.
 
+## Mahjitos
+
+The Mah Jongg game at `/skill/mahjitos/` is built in CI from a pinned commit of `jjwinskill/mahjitos` (G51). Read `docs/agents/mahjitos.md` before touching it or its pin.
+
 ## Public repo
 
 This repo is public. Never commit drafts before they're published, personal details, or anything from private tests (the Card Arm Flow chart is a visual reference only: reuse its shape, never its labels).

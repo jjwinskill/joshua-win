@@ -19,9 +19,10 @@ permissions:
 
 env:
   WRANGLER_SEND_METRICS: 'false'
-  # Mahjitos, the Mah Jongg game at /skill/mahjitos/ (G51): the commit of jjwinskill/mahjitos that
-  # ships. To update the game, bump this in a PR; nothing else deploys it.
-  MAHJITOS_REF: '73917917dd09cd753daf604d49462f4d4a699dff'
+  # Mahjitos, the Mah Jongg game at /skill/mahjitos/ (G51, docs/adr/0002, docs/agents/mahjitos.md):
+  # the commit of jjwinskill/mahjitos that ships. To update the game, bump this in a PR; nothing
+  # else deploys it.
+  MAHJITOS_REF: '723454662c040ccd21e684101b20942e5cd8dc3c'
 
 concurrency:
   group: ci-${{ github.ref }}
