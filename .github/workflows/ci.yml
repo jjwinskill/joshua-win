@@ -22,7 +22,7 @@ env:
   # Mahjitos, the Mah Jongg game at /skill/mahjitos/ (G51, docs/adr/0002, docs/agents/mahjitos.md):
   # the commit of jjwinskill/mahjitos that ships. To update the game, bump this in a PR; nothing
   # else deploys it.
-  MAHJITOS_REF: '4d178942d252a62aad7848c1955dd2ac1281727d'
+  MAHJITOS_REF: '0a266522cb3244165c9226467c91e2747059e94a'
 
 concurrency:
   group: ci-${{ github.ref }}
