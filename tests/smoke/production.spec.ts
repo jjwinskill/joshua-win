@@ -24,6 +24,13 @@ test('the home page is the built site, and it counts visits', async ({ request }
   expect(html).toContain('cloudflareinsights');
 });
 
+test('Mahjitos is served at /skill/mahjitos/, with noindex', async ({ request }) => {
+  const response = await request.get('mahjitos/');
+  expect(response.status()).toBe(200);
+  expect(response.headers()['x-robots-tag']).toBe('noindex');
+  expect(await response.text()).toContain('<title>Mahjitos</title>');
+});
+
 test.describe('redirects', () => {
   const home = 'https://joshua.win/skill/';
   for (const [from, to] of [
