@@ -47,5 +47,5 @@ Where this repo's versions differ from what a model's training data suggests. Re
 | Scroll-driven animation is Chrome-only | Chrome 115, Safari 26, Firefox 159. Keep the `@supports` gate for older phones |
 | A router reports one set of vitals | Chrome 151 measures soft navigations, which include `ClientRouter`. Lighthouse here is 12.6.1 and the current one is 13 |
 | `_headers` applies everywhere | Not to a response from the Worker, so headers are set there. `run_worker_first` bills each asset and turns off Speed Brain; revisit it when noindex goes at launch |
-| A skipped required check passes | A workflow skipped by a path filter leaves it pending, and a job skipped by `if:` reports success. Keep `Checks` free of both on PRs |
+| A skipped required check passes | A workflow skipped by a path filter leaves it pending, and a job skipped by `if:` reports success. Keep `Checks` free of both on PRs, except for its `if: ${{ !cancelled() }}`, which makes it run and fail when a game's build has failed |
 | `gh pr merge --auto` always queues | On an already clean PR it merges at once, so arm it last |
