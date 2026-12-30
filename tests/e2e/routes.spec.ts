@@ -19,6 +19,8 @@ for (const route of routes) {
     // Under 500, not 200: a custom 404 page may answer with its own status.
     expect(response?.status()).toBeLessThan(500);
     expect(response?.headers()['x-robots-tag']).toBe('noindex');
+    // A game draws its page after it has loaded, and axe would judge the empty page before that.
+    await page.getByRole('main').first().waitFor();
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations).toEqual([]);
   });

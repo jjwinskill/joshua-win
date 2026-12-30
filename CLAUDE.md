@@ -25,7 +25,7 @@ The Mah Jongg game at `/skill/mahjitos/` is built in CI from a pinned commit of 
 
 ## The Long Count
 
-The card-counting game at `/skill/the-long-count/` is built in CI from a pinned commit of `jjwinskill/the-long-count`, in the same way. Read `docs/agents/the-long-count.md` before touching it or its pin.
+The card-counting game at `/skill/the-long-count/` is built in CI from a pinned commit of `jjwinskill/the-long-count`, in the same way (G52). Read `docs/agents/the-long-count.md` before touching it or its pin.
 
 ## Public repo
 

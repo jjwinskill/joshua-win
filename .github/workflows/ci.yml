@@ -23,7 +23,7 @@ env:
   # the commit of jjwinskill/mahjitos that ships. To update the game, bump this in a PR; nothing
   # else deploys it.
   MAHJITOS_REF: '065f488c703853bf245ca500cff255c0a275f2f4'
-  # The Long Count, the card-counting game at /skill/the-long-count/ (docs/agents/the-long-count.md),
+  # The Long Count, the card-counting game at /skill/the-long-count/ (G52, docs/agents/the-long-count.md),
   # in the same way: the commit of jjwinskill/the-long-count that ships.
   LONG_COUNT_REF: 'ce67178500253b7bcbaacca5ec189b9804b2fa73'
 
@@ -75,7 +75,7 @@ jobs:
           node-version: 26.13.0
           cache: npm
       - run: npm ci --no-audit --no-fund
-      # Its own repository has run its types, tests and browser tests on this commit already.
+      # Its types, tests and browser tests ran in its own repository, on the pull request behind this commit.
       - run: npm run build
         env:
           BASE_PATH: /skill/the-long-count/
@@ -90,9 +90,17 @@ jobs:
   checks:
     name: Checks
     needs: [mahjitos, the-long-count]
+    # Without this it would be skipped when a game's build fails, and GitHub lets a PR merge with a
+    # required check that was skipped. This way it runs, and the first step fails it.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - name: Check that both games were built
+        if: ${{ needs.mahjitos.result != 'success' || needs.the-long-count.result != 'success' }}
+        run: |
+          echo "A game's build didn't succeed, so there's no site to check. See its own job."
+          exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -105,12 +113,12 @@ jobs:
         env:
           # Only production builds count visits (G18). The token is public by design: it's in every page.
           PUBLIC_CF_ANALYTICS_TOKEN: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CF_ANALYTICS_TOKEN || '' }}
-      # The game, built by the job above, served at /skill/mahjitos/ (G51).
+      # Mahjitos, built by its own job above, served at /skill/mahjitos/ (G51).
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: mahjitos
           path: dist/skill/mahjitos/
-      # And the other game, at /skill/the-long-count/.
+      # The Long Count, in the same way, served at /skill/the-long-count/ (G52).
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: the-long-count
