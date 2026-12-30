@@ -31,6 +31,25 @@ test('Mahjitos is served at /skill/mahjitos/, with noindex', async ({ request })
   expect(await response.text()).toContain('<title>Mahjitos</title>');
 });
 
+test('The Long Count is served at /skill/the-long-count/, with noindex', async ({ request }) => {
+  const response = await request.get('the-long-count/');
+  expect(response.status()).toBe(200);
+  expect(response.headers()['x-robots-tag']).toBe('noindex');
+  const html = await response.text();
+  expect(html).toContain('<title>The Long Count</title>');
+  // Built for this address, and not for the one of its test version.
+  expect(html).toContain('src="/skill/the-long-count/assets/');
+  // Its About page says that it doesn't track you, so it has no beacon. Only the live page can show
+  // one that Cloudflare adds by itself.
+  expect(html).not.toContain('cloudflareinsights');
+  // The licenses of its sounds and typefaces ask for these to go along.
+  for (const file of ['sounds/credits.md', 'font-licenses.txt', 'licenses.md']) {
+    const license = await request.get(`the-long-count/${file}`);
+    expect(license.status(), file).toBe(200);
+    expect(license.headers()['x-robots-tag'], file).toBe('noindex');
+  }
+});
+
 test.describe('redirects', () => {
   const home = 'https://joshua.win/skill/';
   for (const [from, to] of [
