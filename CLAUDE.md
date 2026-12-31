@@ -23,6 +23,10 @@ Josh writes all prose. Agents edit prose only when Josh explicitly asks (editing
 
 The Mah Jongg game at `/skill/mahjitos/` is built in CI from a pinned commit of `jjwinskill/mahjitos` (G51). Read `docs/agents/mahjitos.md` before touching it or its pin.
 
+## The Long Count
+
+The card-counting game at `/skill/the-long-count/` is built in CI from a pinned commit of `jjwinskill/the-long-count`, in the same way (G52). Read `docs/agents/the-long-count.md` before touching it or its pin.
+
 ## Public repo
 
 This repo is public. Never commit drafts before they're published, personal details, or anything from private tests (the Card Arm Flow chart is a visual reference only: reuse its shape, never its labels).

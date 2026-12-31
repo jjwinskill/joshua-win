@@ -111,7 +111,7 @@ Check a transition or animation in this order, so it costs as few images as poss
 | `pnpm test:smoke` | Playwright against the live https://joshua.win/skill/, as the public gets it (no browser). CI runs it after every deploy. |
 | `pnpm test:e2e` | Playwright against `dist/` through the Worker (it starts `wrangler dev` itself, on port 8788, so it can run beside your own `wrangler dev`). Run `pnpm build` first. The first time, install the browser: `pnpm exec playwright install --only-shell chromium`. |
 
-CI (`.github/workflows/ci.yml`) runs one job, **Checks**, on every PR and before every deploy: the build, typecheck, lint and format check, the unit tests, then `routes` and `worker` in Playwright, which guard noindex and run axe on every page. A merge of only `docs/` or Markdown at the repo root starts no run and deploys nothing. Keep **Checks** free of path filters and `if:` on PRs, because it's required: a filtered workflow stays pending forever, and a job skipped by `if:` counts as passing.
+CI (`.github/workflows/ci.yml`) runs one job, **Checks**, on every PR and before every deploy: the build, typecheck, lint and format check, the unit tests, then `routes` and `worker` in Playwright, which guard noindex and run axe on every page. A merge of only `docs/` or Markdown at the repo root starts no run and deploys nothing. Keep **Checks** free of path filters and of any `if:` on PRs except `!cancelled()`, because it's required: a filtered workflow stays pending forever, and a job skipped by `if:` counts as passing. So does one skipped because a job it needs has failed. That's what `if: ${{ !cancelled() }}` is for: when a game's build fails, **Checks** runs and fails too.
 
 ## Testing cadence (G38, G48)
 
