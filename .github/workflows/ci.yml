@@ -25,7 +25,7 @@ env:
   MAHJITOS_REF: '065f488c703853bf245ca500cff255c0a275f2f4'
   # The Long Count, the card-counting game at /skill/the-long-count/ (G52, docs/agents/the-long-count.md),
   # in the same way: the commit of jjwinskill/the-long-count that ships.
-  LONG_COUNT_REF: 'ce67178500253b7bcbaacca5ec189b9804b2fa73'
+  LONG_COUNT_REF: '2390d2197761c4870e9bc7aed0b763e26697831b'
 
 concurrency:
   group: ci-${{ github.ref }}
